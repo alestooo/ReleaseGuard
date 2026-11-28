@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulador de Autómata</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Simulador de Autómata Finito Determinista</h1>
+        <p>Publicación controlada de versiones de software</p>
+    </header>
+
+    <main>
+
+        <section class="contenedor">
+
+            <h2>Modelo matemático</h2>
+
+            <p>Conjunto de estados: Q</p>
+            <div id="estados"></div>
+
+            <p>Alfabeto de entrada: Σ</p>
+            <div id="alfabeto"></div>
+
+            <p>Estado inicial:</p>
+            <div id="estado-inicial"></div>
+
+            <p>Estados de aceptación:</p>
+            <div id="estados-aceptacion"></div>
+
+            <p>Estado de rechazo: qr</p>
+
+            <p>Estado del modelo:</p>
+            <div id="determinismo"></div>
+
+        </section>
+
+        <!-- Aquí se integrará el simulador de Persona 2. -->
+        <section id="panel-simulador" class="contenedor">
+            <h2>Simulación</h2>
+            <p>Espacio reservado para el simulador.</p>
+        </section>
+
+        <!-- Aquí se integrarán las condiciones de Persona 3. -->
+        <section id="panel-condiciones" class="contenedor">
+            <h2>Condiciones matemáticas</h2>
+            <p>Espacio reservado para las condiciones matemáticas.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Matemática Discreta II</p>
+    </footer>
+
+    <script src="js/modelo.js"></script>
+
+    <script>
+        const modelo = window.ModeloAFD;
+
+        document.getElementById("estados").textContent =
+            Object.values(modelo.Q).join(", ");
+
+        document.getElementById("alfabeto").textContent =
+            modelo.SIGMA.join(", ");
+
+        document.getElementById("estado-inicial").textContent =
+            modelo.estadoInicial;
+
+        document.getElementById("estados-aceptacion").textContent =
+            modelo.estadosAceptacion.join(", ");
+
+        document.getElementById("determinismo").textContent =
+            modelo.verificarDeterminismo()
+                ? "Modelo determinista y completo"
+                : "Error en el modelo";
+    </script>
+</body>
+</html>
