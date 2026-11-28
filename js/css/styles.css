@@ -1,0 +1,96 @@
+/* estilos.css */
+/* Estilos generales del simulador */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Encabezado */
+
+header {
+    background-color: #164b83;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    font-size: 26px;
+}
+
+/* Contenido principal */
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Secciones */
+
+.contenedor {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.contenedor h2 {
+    color: #164b83;
+    margin-bottom: 18px;
+}
+
+.contenedor p {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#estados,
+#alfabeto,
+#estado-inicial,
+#estados-aceptacion,
+#determinismo {
+    background-color: #edf3f9;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* Pie de página */
+
+footer {
+    background-color: #164b83;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .contenedor {
+        padding: 18px;
+    }
+}
