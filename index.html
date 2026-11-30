@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Simulador de Autómata</title>
-
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
 
     <header>
@@ -45,7 +41,18 @@
         <!-- Aquí se integrará el simulador de Persona 2. -->
         <section id="panel-simulador" class="contenedor">
             <h2>Simulación</h2>
-            <p>Espacio reservado para el simulador.</p>
+            <p>Selecciona los eventos en el orden que deseas ejecutarlos.</p>
+            <div id="eventos-simulador"></div>
+            <p><label for="cadena">Cadena de eventos (separados por comas):</label></p>
+            <input type="text" id="cadena" style="width: 95%; padding: 8px;" placeholder="Selecciona eventos o escribe una cadena">
+            <p>
+                <button type="button" id="ejecutar">Ejecutar</button>
+                <button type="button" id="limpiar">Limpiar</button>
+            </p>
+            <h3>Resultados</h3>
+            <p>Recorrido: <span id="recorrido">q0</span></p>
+            <p>Estado final: <span id="estado-final">—</span></p>
+            <p>Resultado: <span id="aceptacion">Pendiente</span></p>
         </section>
 
         <!-- Aquí se integrarán las condiciones de Persona 3. -->
@@ -82,5 +89,6 @@
                 ? "Modelo determinista y completo"
                 : "Error en el modelo";
     </script>
+    <script src="js/simulador.js"></script>
 </body>
 </html>
