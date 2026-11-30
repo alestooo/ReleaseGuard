@@ -1,4 +1,4 @@
-// Persona 2: funcionamiento del simulador.
+// simulador-Persona 2
 const modeloSimulador = window.ModeloAFD;
 const campoCadena = document.getElementById('cadena');
 

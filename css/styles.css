@@ -1,96 +1,952 @@
-/* estilos.css */
-/* Estilos generales del simulador */
+
+/* ==========================================
+   RELEASEGUARD
+   Estilos generales del proyecto
+   Matemática Discreta II
+   ========================================== */
+
+:root {
+
+    --navy: #10243f;
+    --blue: #2459a4;
+    --ink: #172b46;
+    --muted: #596b82;
+    --line: #dce5ef;
+    --bg: #f1f5fa;
+    --white: #ffffff;
+
+}
+
+/* ==========================================
+   ESTILOS GENERALES
+   ========================================== */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-    color: #333333;
-    line-height: 1.6;
+html {
+    scroll-behavior: smooth;
 }
 
-/* Encabezado */
+body {
+
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+/* ==========================================
+   ENCABEZADO
+   ========================================== */
 
 header {
-    background-color: #164b83;
+
+    background: linear-gradient(
+        120deg,
+        #10243f,
+        #194878
+    );
+
     color: white;
-    text-align: center;
-    padding: 25px;
+
 }
 
-header h1 {
-    margin-bottom: 8px;
-    font-size: 26px;
+.hero {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 34px 28px 40px;
+
 }
 
-/* Contenido principal */
+.brand {
+
+    font-weight: 800;
+
+    font-size: 23px;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 25px;
+
+}
+
+.brand span {
+
+    margin-left: 12px;
+
+    letter-spacing: 0;
+
+    font-size: 18px;
+
+}
+
+.eyebrow {
+
+    font-size: 11px;
+
+    letter-spacing: 1.7px;
+
+    font-weight: 800;
+
+    color: #58779d;
+
+}
+
+header .eyebrow {
+
+    color: #a9cffb;
+
+}
+
+h1 {
+
+    font-size: clamp(28px, 4vw, 44px);
+
+    line-height: 1.15;
+
+    margin: 10px 0;
+
+}
+
+header p {
+
+    color: #d7e6fa;
+
+    margin: 0 0 24px;
+
+}
+
+/* ==========================================
+   NAVEGACIÓN
+   ========================================== */
+
+nav {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid #ffffff50;
+
+    border-radius: 7px;
+
+    padding: 7px 14px;
+
+    font-size: 13px;
+
+    transition: background 0.2s;
+
+}
+
+nav a:hover {
+
+    background: #ffffff20;
+
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+   ========================================== */
 
 main {
-    width: 90%;
-    max-width: 1000px;
-    margin: 30px auto;
-}
 
-/* Secciones */
+    max-width: 1200px;
+
+    margin: 28px auto;
+
+    padding: 0 20px;
+
+}
 
 .contenedor {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    background: white;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    padding: 28px;
+
+    margin-bottom: 22px;
+
+    box-shadow: 0 5px 20px #10243f08;
+
+    scroll-margin-top: 20px;
+
 }
 
-.contenedor h2 {
-    color: #164b83;
-    margin-bottom: 18px;
+h2 {
+
+    font-size: 25px;
+
+    letter-spacing: -0.5px;
+
+    margin: 4px 0 8px;
+
 }
 
-.contenedor p {
-    margin-top: 12px;
-    font-weight: bold;
+h3 {
+
+    font-size: 17px;
+
+    margin: 22px 0 10px;
+
 }
 
-#estados,
-#alfabeto,
-#estado-inicial,
-#estados-aceptacion,
-#determinismo {
-    background-color: #edf3f9;
-    padding: 12px;
-    margin-top: 5px;
-    border-radius: 5px;
+.intro {
+
+    color: var(--muted);
+
+    margin: 0 0 18px;
+
+}
+
+/* ==========================================
+   TARJETAS DEL MODELO MATEMÁTICO
+   ========================================== */
+
+.metricas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+.metricas > div,
+.equipo-grid > div {
+
+    background: #f5f8fc;
+
+    border: 1px solid var(--line);
+
+    border-radius: 9px;
+
+    padding: 15px;
+
     overflow-wrap: anywhere;
+
 }
 
-/* Pie de página */
+.metricas span,
+.equipo-grid span {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-bottom: 5px;
+
+}
+
+.metricas strong {
+
+    font-size: 15px;
+
+}
+
+/* ==========================================
+   REPRESENTACIÓN VISUAL DEL AUTÓMATA
+   ========================================== */
+
+.ruta {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    overflow-x: auto;
+
+    padding: 10px 2px 15px;
+
+}
+
+.ruta > div {
+
+    min-width: 91px;
+
+    flex: 1;
+
+    text-align: center;
+
+    background: #edf3fa;
+
+    border: 2px solid #d6e1ef;
+
+    border-radius: 10px;
+
+    padding: 12px 5px;
+
+    transition: all 0.2s;
+
+}
+
+.ruta b {
+
+    display: block;
+
+    font-size: 21px;
+
+}
+
+.ruta small {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.ruta > span {
+
+    white-space: nowrap;
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+/* Estado de aceptación */
+
+.ruta [data-estado="q5"] {
+
+    border-color: #88c3a2;
+
+}
+
+/* Estado activo */
+
+.ruta .activo,
+.rechazo.activo {
+
+    background: #2459a4;
+
+    color: white;
+
+    border-color: #2459a4;
+
+}
+
+/* Estado de rechazo */
+
+.rechazo {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border: 1px solid #e6c0c0;
+
+    border-radius: 7px;
+
+    background: #fff2f2;
+
+    color: #a12626;
+
+    font-size: 13px;
+
+}
+
+.rechazo.activo {
+
+    background: #a12626;
+
+    border-color: #a12626;
+
+}
+
+.nota {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+/* ==========================================
+   TABLA DE TRANSICIONES
+   ========================================== */
+
+details {
+
+    margin-top: 18px;
+
+}
+
+summary {
+
+    cursor: pointer;
+
+    font-weight: 650;
+
+    color: var(--blue);
+
+}
+
+.tabla-scroll {
+
+    overflow-x: auto;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+
+}
+
+th,
+td {
+
+    padding: 10px;
+
+    border-bottom: 1px solid var(--line);
+
+    text-align: left;
+
+}
+
+th {
+
+    background: #edf3fa;
+
+}
+
+tbody tr:hover {
+
+    background: #f5f8fc;
+
+}
+
+/* ==========================================
+   BOTONES GENERALES
+   ========================================== */
+
+button {
+
+    font: inherit;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    border: 1px solid transparent;
+
+    background: var(--blue);
+
+    color: white;
+
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s,
+        transform 0.15s;
+
+}
+
+button:hover {
+
+    background: #17457e;
+
+}
+
+button:active {
+
+    transform: scale(0.98);
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+
+    outline: 3px solid #77aaf0;
+
+    outline-offset: 2px;
+
+}
+
+.secundario {
+
+    background: white;
+
+    color: var(--blue);
+
+    border-color: #b8cbe3;
+
+}
+
+.secundario:hover {
+
+    background: #edf3fa;
+
+}
+
+/* ==========================================
+   BOTONES DE EVENTOS
+   ========================================== */
+
+.eventos {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 0 0 14px;
+
+}
+
+.eventos button {
+
+    background: #edf3fa;
+
+    color: #214c85;
+
+    border-color: #d1deed;
+
+    margin: 0 !important;
+
+}
+
+.eventos button:hover {
+
+    background: #dce9fa;
+
+}
+
+/* ==========================================
+   ENTRADAS Y CONTROLES
+   ========================================== */
+
+label {
+
+    display: block;
+
+    font-weight: 650;
+
+    font-size: 13px;
+
+    margin: 9px 0 5px;
+
+}
+
+input[type="text"],
+input[type="number"] {
+
+    width: 100%;
+
+    padding: 11px 12px;
+
+    font: inherit;
+
+    border: 1px solid #bdccdd;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: var(--ink);
+
+}
+
+.acciones {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin: 14px 0;
+
+}
+
+/* ==========================================
+   RESULTADOS DEL SIMULADOR
+   ========================================== */
+
+.resultados {
+
+    background: #f5f8fc;
+
+    border: 1px solid var(--line);
+
+    border-radius: 10px;
+
+    padding: 16px;
+
+}
+
+.resultados h3 {
+
+    margin: 0 0 10px;
+
+}
+
+.resultados p {
+
+    margin: 8px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.resultados span {
+
+    display: block;
+
+    font-weight: 650;
+
+    color: var(--ink);
+
+    overflow-wrap: anywhere;
+
+    font-family:
+        ui-monospace,
+        Consolas,
+        monospace;
+
+}
+
+/* ==========================================
+   CONDICIONES MATEMÁTICAS
+   ========================================== */
+
+.condiciones-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin: 18px 0;
+
+}
+
+.bloque-condicion {
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    background: #f8fafd;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+}
+
+.bloque-condicion h3 {
+
+    margin: 9px 0;
+
+}
+
+.tag {
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    letter-spacing: 1px;
+
+    color: var(--blue);
+
+}
+
+/* Fórmulas matemáticas */
+
+.formula {
+
+    background: #e9f0fa;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-family:
+        ui-monospace,
+        Consolas,
+        monospace;
+
+    font-size: 21px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+/* ==========================================
+   CONTROLES BOOLEANOS
+   ========================================== */
+
+.check {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    border: 1px solid var(--line);
+
+    background: white;
+
+    border-radius: 7px;
+
+    padding: 10px;
+
+    margin: 0 0 9px;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+
+}
+
+.check:hover {
+
+    background: #edf3fa;
+
+}
+
+.check input {
+
+    accent-color: var(--blue);
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+.bloque-condicion button {
+
+    margin-top: 16px;
+
+}
+
+/* ==========================================
+   RESULTADOS MATEMÁTICOS
+   ========================================== */
+
+.resultado-condicion {
+
+    margin-top: 12px;
+
+    background: #eaf0f8;
+
+    border-left: 4px solid #8ca1bc;
+
+    padding: 12px;
+
+    border-radius: 6px;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    font-family:
+        ui-monospace,
+        Consolas,
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+/* Condición verdadera */
+
+.correcto {
+
+    background: #e7f5eb;
+
+    border-color: #27844b;
+
+    color: #155b32;
+
+}
+
+/* Condición falsa */
+
+.incorrecto {
+
+    background: #fff0f0;
+
+    border-color: #bd4141;
+
+    color: #8f2525;
+
+}
+
+/* Advertencia o dato incorrecto */
+
+.aviso {
+
+    background: #fff6e4;
+
+    border-color: #b57c21;
+
+    color: #79500e;
+
+}
+
+/* ==========================================
+   EQUIPO DE DESARROLLO
+   ========================================== */
+
+.equipo-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+.equipo-grid span {
+
+    margin: 4px 0 0;
+
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
 
 footer {
-    background-color: #164b83;
-    color: white;
+
     text-align: center;
-    padding: 18px;
-    margin-top: 30px;
+
+    background: var(--navy);
+
+    color: #dbe7f5;
+
+    padding: 24px;
+
+    font-size: 13px;
+
 }
 
-/* Diseño adaptable */
+/* ==========================================
+   DISEÑO RESPONSIVE
+   ========================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
 
-    header h1 {
-        font-size: 21px;
+    .metricas,
+    .equipo-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
     }
 
-    main {
-        width: 95%;
+    .condiciones-grid {
+
+        grid-template-columns: 1fr;
+
     }
 
     .contenedor {
-        padding: 18px;
+
+        padding: 19px;
+
     }
+
+    .hero {
+
+        padding: 25px 20px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .metricas,
+    .equipo-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    main {
+
+        padding: 0 10px;
+
+    }
+
+    .acciones {
+
+        flex-wrap: wrap;
+
+    }
+
 }

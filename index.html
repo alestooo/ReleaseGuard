@@ -1,94 +1,412 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Autómata</title>
+    <title>ReleaseGuard | Simulador AFD</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
+    <!-- Encabezado -->
     <header>
-        <h1>Simulador de Autómata Finito Determinista</h1>
-        <p>Publicación controlada de versiones de software</p>
+        <div class="hero">
+            <div class="brand">
+                RG <span>ReleaseGuard</span>
+            </div>
+
+            <span class="eyebrow">
+                MATEMÁTICA DISCRETA II · GRUPO C
+            </span>
+
+            <h1>Publicación controlada de software</h1>
+
+            <p>Simulador de autómata finito determinista (AFD)</p>
+
+            <nav>
+                <a href="#modelo">Modelo</a>
+                <a href="#panel-simulador">Simulación</a>
+                <a href="#panel-condiciones">Condiciones</a>
+                <a href="#equipo">Equipo</a>
+            </nav>
+        </div>
     </header>
 
     <main>
 
-        <section class="contenedor">
+        <!-- Modelo matemático - Mariana -->
+        <section id="modelo" class="contenedor">
+            <span class="eyebrow">01 / FUNDAMENTOS</span>
 
             <h2>Modelo matemático</h2>
 
-            <p>Conjunto de estados: Q</p>
-            <div id="estados"></div>
-
-            <p>Alfabeto de entrada: Σ</p>
-            <div id="alfabeto"></div>
-
-            <p>Estado inicial:</p>
-            <div id="estado-inicial"></div>
-
-            <p>Estados de aceptación:</p>
-            <div id="estados-aceptacion"></div>
-
-            <p>Estado de rechazo: qr</p>
-
-            <p>Estado del modelo:</p>
-            <div id="determinismo"></div>
-
-        </section>
-
-        <!-- Aquí se integrará el simulador de Persona 2. -->
-        <section id="panel-simulador" class="contenedor">
-            <h2>Simulación</h2>
-            <p>Selecciona los eventos en el orden que deseas ejecutarlos.</p>
-            <div id="eventos-simulador"></div>
-            <p><label for="cadena">Cadena de eventos (separados por comas):</label></p>
-            <input type="text" id="cadena" style="width: 95%; padding: 8px;" placeholder="Selecciona eventos o escribe una cadena">
-            <p>
-                <button type="button" id="ejecutar">Ejecutar</button>
-                <button type="button" id="limpiar">Limpiar</button>
+            <p class="intro">
+                M = (Q, Σ, δ, q₀, F).
+                Representación formal del ciclo de publicación.
             </p>
-            <h3>Resultados</h3>
-            <p>Recorrido: <span id="recorrido">q0</span></p>
-            <p>Estado final: <span id="estado-final">—</span></p>
-            <p>Resultado: <span id="aceptacion">Pendiente</span></p>
+
+            <div class="metricas">
+                <div>
+                    <span>Estados · Q</span>
+                    <strong id="estados"></strong>
+                </div>
+
+                <div>
+                    <span>Alfabeto · Σ</span>
+                    <strong id="alfabeto"></strong>
+                </div>
+
+                <div>
+                    <span>Estado inicial</span>
+                    <strong id="estado-inicial"></strong>
+                </div>
+
+                <div>
+                    <span>Estados de aceptación</span>
+                    <strong id="estados-aceptacion"></strong>
+                </div>
+
+                <div>
+                    <span>Rechazo absorbente</span>
+                    <strong>qr</strong>
+                </div>
+
+                <div>
+                    <span>Estado del modelo</span>
+                    <strong id="determinismo"></strong>
+                </div>
+            </div>
+
+            <!-- Ruta principal -->
+            <h3>Ruta principal del autómata</h3>
+
+            <p class="intro">
+                Las flechas muestran la ruta exitosa.
+                La tabla inferior contiene todas las transiciones.
+            </p>
+
+            <div class="ruta" id="ruta-visual" aria-label="Ruta principal">
+                <div data-estado="q0">
+                    <b>q0</b>
+                    <small>Sin solicitud</small>
+                </div>
+
+                <span>continuar →</span>
+
+                <div data-estado="q1">
+                    <b>q1</b>
+                    <small>Registrada</small>
+                </div>
+
+                <span>continuar →</span>
+
+                <div data-estado="q2">
+                    <b>q2</b>
+                    <small>Validada</small>
+                </div>
+
+                <span>avanzar →</span>
+
+                <div data-estado="q3">
+                    <b>q3</b>
+                    <small>Aprobada</small>
+                </div>
+
+                <span>avanzar →</span>
+
+                <div data-estado="q4">
+                    <b>q4</b>
+                    <small>Preparada</small>
+                </div>
+
+                <span>publicar →</span>
+
+                <div data-estado="q5">
+                    <b>q5</b>
+                    <small>Publicada</small>
+                </div>
+            </div>
+
+            <p class="nota">
+                Reintento: q1 — validar_error → q0.
+                Rechazo: qr permanece en qr ante cualquier evento.
+            </p>
+
+            <div class="rechazo" data-estado="qr">
+                qr · Rechazo absorbente
+            </div>
+
+            <!-- Tabla de transiciones -->
+            <details>
+                <summary>Ver tabla completa de transiciones δ</summary>
+
+                <div class="tabla-scroll">
+                    <table id="tabla-transiciones"></table>
+                </div>
+            </details>
         </section>
 
-        <!-- Aquí se integrarán las condiciones de Persona 3. -->
+        <!-- Simulador - Karina -->
+        <section id="panel-simulador" class="contenedor">
+            <span class="eyebrow">02 / EJECUCIÓN</span>
+
+            <h2>Simulación</h2>
+
+            <p class="intro">
+                Selecciona eventos en orden o escribe
+                una cadena separada por comas.
+            </p>
+
+            <div id="eventos-simulador" class="eventos"></div>
+
+            <label for="cadena">Cadena de eventos</label>
+
+            <input type="text"
+                   id="cadena"
+                   placeholder="continuar, continuar, avanzar..."
+                   autocomplete="off">
+
+            <div class="acciones">
+                <button type="button" id="ejecutar">
+                    Ejecutar cadena
+                </button>
+
+                <button type="button" id="limpiar" class="secundario">
+                    Limpiar
+                </button>
+            </div>
+
+            <div class="resultados" aria-live="polite">
+                <h3>Resultados</h3>
+
+                <p>
+                    Recorrido
+                    <span id="recorrido">q0</span>
+                </p>
+
+                <p>
+                    Estado final
+                    <span id="estado-final">—</span>
+                </p>
+
+                <p>
+                    Resultado
+                    <span id="aceptacion">Pendiente</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Condiciones matemáticas - Alejandro -->
         <section id="panel-condiciones" class="contenedor">
+            <span class="eyebrow">03 / REGLAS DE DECISIÓN</span>
+
             <h2>Condiciones matemáticas</h2>
-            <p>Espacio reservado para las condiciones matemáticas.</p>
+
+            <p class="intro">
+                Evalúa las condiciones y convierte sus
+                resultados en eventos del AFD.
+            </p>
+
+            <div class="condiciones-grid">
+
+                <!-- Álgebra booleana -->
+                <article class="bloque-condicion">
+                    <span class="tag">ESTADO REQUERIDO · q1</span>
+
+                    <h3>Álgebra booleana</h3>
+
+                    <div class="formula">B = P ∧ S ∧ A</div>
+
+                    <p class="intro">
+                        Marca las condiciones que se cumplen.
+                    </p>
+
+                    <label class="check">
+                        <input type="checkbox" id="cond-pruebas">
+                        P · Pruebas aprobadas
+                    </label>
+
+                    <label class="check">
+                        <input type="checkbox" id="cond-seguridad">
+                        S · Seguridad validada
+                    </label>
+
+                    <label class="check">
+                        <input type="checkbox" id="cond-autorizacion">
+                        A · Autorización concedida
+                    </label>
+
+                    <button type="button" id="evaluar-booleana">
+                        Evaluar condición booleana
+                    </button>
+
+                    <div id="resultado-booleana"
+                         class="resultado-condicion"
+                         aria-live="polite">Pendiente</div>
+                </article>
+
+                <!-- Aritmética modular -->
+                <article class="bloque-condicion">
+                    <span class="tag">ESTADO REQUERIDO · q4</span>
+
+                    <h3>Aritmética modular</h3>
+
+                    <div class="formula">t ≡ 0 (mod k)</div>
+
+                    <p class="intro">
+                        Introduce el instante y el intervalo de revisión.
+                    </p>
+
+                    <label for="cond-instante">Instante (t)</label>
+
+                    <input type="number"
+                           id="cond-instante"
+                           min="0"
+                           step="1"
+                           value="10">
+
+                    <label for="cond-modulo">Intervalo (k)</label>
+
+                    <input type="number"
+                           id="cond-modulo"
+                           min="1"
+                           step="1"
+                           value="5">
+
+                    <button type="button" id="evaluar-modular">
+                        Evaluar congruencia
+                    </button>
+
+                    <div id="resultado-modular"
+                         class="resultado-condicion"
+                         aria-live="polite">Pendiente</div>
+                </article>
+            </div>
+
+            <button type="button"
+                    class="secundario"
+                    id="limpiar-condiciones">
+                Limpiar condiciones
+            </button>
+        </section>
+
+        <!-- Equipo -->
+        <section id="equipo" class="contenedor">
+            <span class="eyebrow">04 / CRÉDITOS</span>
+
+            <h2>Equipo de desarrollo</h2>
+
+            <div class="equipo-grid">
+                <div>
+                    <b>Mariana</b>
+                    <span>Modelo matemático</span>
+                </div>
+
+                <div>
+                    <b>Karina</b>
+                    <span>Funcionamiento del simulador</span>
+                </div>
+
+                <div>
+                    <b>Alejandro</b>
+                    <span>Condiciones matemáticas</span>
+                </div>
+
+                <div>
+                    <b>Sebastián</b>
+                    <span>Edición y producción del video</span>
+                </div>
+            </div>
         </section>
 
     </main>
 
+    <!-- Pie de página -->
     <footer>
-        <p>Proyecto de Matemática Discreta II</p>
+        ReleaseGuard · Universidad Cenfotec · Matemática Discreta II · 2026
     </footer>
 
     <script src="js/modelo.js"></script>
 
     <script>
-        const modelo = window.ModeloAFD;
+        (() => {
+            const m = window.ModeloAFD;
 
-        document.getElementById("estados").textContent =
-            Object.values(modelo.Q).join(", ");
+            // Información del modelo
+            const datos = {
+                estados: Object.values(m.Q).join(", "),
+                alfabeto: m.SIGMA.join(", "),
+                "estado-inicial": m.estadoInicial,
+                "estados-aceptacion": m.estadosAceptacion.join(", "),
+                determinismo: m.verificarDeterminismo()
+                    ? "Determinista y completo"
+                    : "Error en el modelo"
+            };
 
-        document.getElementById("alfabeto").textContent =
-            modelo.SIGMA.join(", ");
+            for (const [id, valor] of Object.entries(datos)) {
+                document.getElementById(id).textContent = valor;
+            }
 
-        document.getElementById("estado-inicial").textContent =
-            modelo.estadoInicial;
+            // Tabla de transiciones
+            const tabla = document.getElementById("tabla-transiciones");
+            const cabecera = tabla.createTHead().insertRow();
 
-        document.getElementById("estados-aceptacion").textContent =
-            modelo.estadosAceptacion.join(", ");
+            for (const valor of ["Estado", ...m.SIGMA]) {
+                const th = document.createElement("th");
+                th.textContent = valor;
+                cabecera.appendChild(th);
+            }
 
-        document.getElementById("determinismo").textContent =
-            modelo.verificarDeterminismo()
-                ? "Modelo determinista y completo"
-                : "Error en el modelo";
+            const cuerpo = tabla.createTBody();
+
+            for (const estado of Object.values(m.Q)) {
+                const fila = cuerpo.insertRow();
+
+                const valores = [
+                    estado,
+                    ...m.SIGMA.map(evento => m.delta(estado, evento))
+                ];
+
+                for (const valor of valores) {
+                    fila.insertCell().textContent = valor;
+                }
+            }
+
+            // Resaltar estado actual
+            const final = document.getElementById("estado-final");
+
+            function actualizarEstadoVisual() {
+                const estado = final.textContent.trim();
+                const cadena = document.getElementById("cadena").value.trim();
+
+                const estadoActual = estado === "—" && !cadena
+                    ? m.estadoInicial
+                    : estado;
+
+                document.querySelectorAll("[data-estado]").forEach(elemento => {
+                    elemento.classList.toggle(
+                        "activo",
+                        elemento.dataset.estado === estadoActual
+                    );
+                });
+            }
+
+            const observador = new MutationObserver(actualizarEstadoVisual);
+
+            observador.observe(final, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+
+            actualizarEstadoVisual();
+        })();
     </script>
+
     <script src="js/simulador.js"></script>
+    <script src="js/condiciones.js"></script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-// modelo.js
+// modelo.js-Persona 1
 
 // 1. CONJUNTO DE ESTADOS (Q)
 
